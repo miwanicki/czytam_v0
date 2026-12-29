@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Krótkie polskie czytanki. Przesuwaj palcem pod słowami i czytaj we własnym tempie.">
+  <title>Czytam · Biblioteka</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="site-header page-width">
+    <a class="brand" href="./" aria-label="Czytam — biblioteka">
+      <img src="icon.svg" width="38" height="38" alt="">
+      <span>czytam<span class="brand-dot">.</span></span>
+    </a>
+    <span class="header-note">W swoim tempie.</span>
+  </header>
+
+  <main class="page-width">
+    <section id="library" aria-labelledby="library-title">
+      <div class="library-intro">
+        <p class="eyebrow">SŁOWO PO SŁOWIE</p>
+        <h1 id="library-title" tabindex="-1">Małe kroki.<br>Wielka przyjemność czytania.</h1>
+        <p class="intro-copy">Chwila dla was i krótka historia.<br>Wybierz czytankę i zacznijcie razem.</p>
+      </div>
+
+      <div class="section-heading"><h2>Nasza biblioteczka</h2><span id="book-count"></span></div>
+      <p id="library-status" role="status">Otwieramy biblioteczkę…</p>
+      <button id="retry" class="button secondary" type="button" hidden>Spróbuj ponownie</button>
+      <div id="book-grid" class="book-grid"></div>
+
+      <aside class="how-it-works" aria-label="Jak czytać">
+        <div class="how-heading"><span class="small-spark" aria-hidden="true">✳</span><h2>Po prostu czytajcie.</h2></div>
+        <p><span class="step-number">01</span>Dotknij kółka pod słowem.</p>
+        <p><span class="step-number">02</span>Przesuwaj je w prawo i czytaj.</p>
+        <p><span class="step-number">03</span>Koniec wiersza? Przejdź niżej strzałką ↓.</p>
+      </aside>
+    </section>
+
+    <section id="reader" aria-labelledby="book-title" data-uppercase="true" hidden>
+      <div class="reader-toolbar">
+        <button id="back" class="text-button" type="button"><span aria-hidden="true">←</span> Biblioteka</button>
+        <div class="case-options" role="group" aria-label="Wielkość liter">
+          <button id="uppercase" type="button" aria-label="Wielkie litery" aria-pressed="true">ABC</button>
+          <button id="mixed-case" type="button" aria-label="Małe i wielkie litery" aria-pressed="false">Abc</button>
+        </div>
+      </div>
+      <div class="reader-heading">
+        <p class="eyebrow">CHWILA NA CZYTANIE</p>
+        <h1 id="book-title"></h1>
+      </div>
+      <div class="reading-sheet">
+        <div class="reading-guide">
+          <p id="reader-instructions" class="reader-instructions"><span aria-hidden="true">→</span><span id="reader-hint">Przesuwaj kółko w prawo. Czytaj po jednym słowie.</span></p>
+          <nav class="line-navigation" aria-label="Wybór wiersza">
+            <span id="line-count"></span>
+            <button id="previous-line" type="button" aria-label="Poprzedni wiersz" aria-controls="reading-lines" disabled><span aria-hidden="true">↑</span></button>
+            <button id="next-line" type="button" aria-label="Następny wiersz" aria-controls="reading-lines" disabled><span aria-hidden="true">↓</span></button>
+          </nav>
+        </div>
+        <div class="reading-window">
+          <div id="reading-lines" class="reading-lines"></div>
+        </div>
+        <div class="reading-footer">
+          <div class="progress-block">
+            <div class="progress-label"><label for="reading-progress">Przeczytane słowa</label><span id="progress-count"></span></div>
+            <progress id="reading-progress" value="0" max="1"></progress>
+          </div>
+          <button id="restart" class="text-button" type="button"><span aria-hidden="true">↺</span> Od początku</button>
+        </div>
+      </div>
+      <div id="finished" class="finished" hidden>
+        <div><p class="eyebrow">SŁOWO PO SŁOWIE, AŻ DO KOŃCA</p><h2 id="finished-title" tabindex="-1">Cała czytanka przeczytana!</h2></div>
+        <button id="read-again" class="button" type="button">Czytam jeszcze raz <span aria-hidden="true">↺</span></button>
+      </div>
+      <p id="reader-status" class="visually-hidden" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer page-width"><span>Jedno słowo. Jeden mały krok.</span><a href="../">donuts / webapps <span aria-hidden="true">↗</span></a></footer>
+
+  <template id="book-template">
+    <button class="book-card" type="button">
+      <span class="book-cover" aria-hidden="true">
+        <span class="cover-label">PIERWSZE CZYTANKI</span>
+        <svg class="cover-art" viewBox="0 0 340 190" fill="none">
+          <path d="M169 147c-7-29-57-23-69-52-14-33 9-62 39-44 24 15 31 52 31 70 0-24 4-67 29-82 30-18 61 11 45 44-14 29-66 36-74 64Z" fill="#c07755"/>
+          <path d="M167 143c-5-22-37-31-55-17-22 16-9 44 13 43 18-1 33-14 42-26Zm7 0c6-22 38-31 56-17 22 16 9 44-13 43-18-1-34-14-43-26Z" fill="#dba47d"/>
+          <path d="M170 100v50m0-47c-2-14-9-22-15-25m15 25c2-14 9-22 15-25" stroke="#604b39" stroke-width="3" stroke-linecap="round"/>
+          <path d="M52 155c12-11 10-26 5-32-9 9-9 23-5 32Zm221-62c12-11 10-26 5-32-9 9-9 23-5 32Z" fill="#858b6f"/>
+          <circle cx="80" cy="62" r="5" fill="#d5b770"/><circle cx="270" cy="146" r="4" fill="#d5b770"/>
+          <path d="M74 171h190" stroke="#cdbd9e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="cover-bottom"><span>MA · MA</span><span class="book-number"></span></span>
+      </span>
+      <span class="book-details">
+        <span class="book-meta"></span>
+        <span class="book-card-title"></span>
+        <span class="book-preview"></span>
+        <span class="open-book">Czytamy <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
+  </template>
+  <noscript><p class="page-width">Włącz JavaScript, aby otworzyć biblioteczkę i czytać z suwakiem.</p></noscript>
+</body>
+</html>
